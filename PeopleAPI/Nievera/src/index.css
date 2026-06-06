@@ -1,0 +1,220 @@
+:root {
+  --text: #e0e0e0;
+  --text-h: #fff;
+  --bg: #0b0c10;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #aa3bff;
+  --accent-hover: #7c3aed;
+  --shadow: rgba(0,0,0,0.5) 0 20px 60px, rgba(0,0,0,0.3) 0 10px 30px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(170, 59, 255, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(0, 200, 255, 0.12), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(255, 0, 150, 0.08), transparent 50%),
+    linear-gradient(180deg, #07070a, #0b0c10);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05), transparent 60%);
+  animation: floatGlow 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatGlow {
+  from { transform: scale(1) translateY(0px); opacity: 0.4; }
+  to { transform: scale(1.1) translateY(-20px); opacity: 0.7; }
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+/* HEADINGS */
+h1, h2 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  text-shadow: 0 0 20px rgba(170, 59, 255, 0.25), 0 0 40px rgba(0,200,255,0.08);
+}
+
+h1 { font-size: 48px; font-weight: 700; margin-bottom: 20px; }
+h2 { font-size: 24px; font-weight: 600; margin-bottom: 12px; }
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+form input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  font-weight: 500;
+  outline: none;
+}
+
+form input::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+/* BUTTONS */
+button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: rgba(170, 59, 255,0.35) 0 15px 35px;
+}
+
+button[type="button"] {
+  background: rgba(255,255,255,0.08);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+button[type="button"]:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* BUTTON GROUP */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+td {
+  font-weight: 500;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* TABLE BUTTONS */
+td button {
+  margin-right: 6px;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+/* MODAL */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: #111827;
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal h2 {
+  margin-bottom: 10px;
+  color: white;
+}
+
+.modal p {
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+.modalButtons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cancelBtn {
+  background: gray;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.confirmBtn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
